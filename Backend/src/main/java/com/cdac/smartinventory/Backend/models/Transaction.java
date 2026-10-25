@@ -5,6 +5,7 @@ import com.cdac.smartinventory.Backend.enums.TransactionType;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
+import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
@@ -15,6 +16,7 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 @Table(name = "transaction")
+@Data
 @Builder
 public class Transaction {
 
@@ -38,8 +40,14 @@ public class Transaction {
     private String description;
     private String note;
 
+    @Builder.Default
     private final LocalDateTime createdAt = LocalDateTime.now();
     private LocalDateTime updateAt;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinTable(name="product_id")
+    private Product product;
+
     @ManyToOne
     @JoinColumn(name = "user_id")
     private User user;
@@ -48,13 +56,6 @@ public class Transaction {
     @JoinColumn(name = "supplier_id")
     private Supplier supplier;
 
-    @ManyToMany(fetch = FetchType.LAZY)
-    @JoinTable(
-            name = "transaction_product",
-            joinColumns = @JoinColumn(name = "transaction_id"),
-            inverseJoinColumns = @JoinColumn(name = "product_id")
-    )
-    private List<Product> product;
 
     @Override
     public String toString() {
