@@ -8,6 +8,7 @@ export interface Category {
 export interface Supplier {
     id: number
     name: string
+    active: boolean
 }
 
 export interface Product {
@@ -21,7 +22,9 @@ export interface Product {
 }
 
 export interface Transaction {
-    id: number
+     id: number
+    invoice: string
+    productName: string
     type: TransactionType
     status: 'COMPLETED' | 'PENDING'
     totalAmount: number

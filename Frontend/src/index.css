@@ -2,5 +2,16 @@
 @import "react-toastify/dist/ReactToastify.css";
 
 @theme {
-    --color-brand: #008080;
+    --color-brand: #6d5bd0;
+    --color-brand-soft: #eeebfb;
+    --color-ink: #111827;
+    --color-chart-purple: #6d5bd0;
+    --color-chart-orange: #e8894a;
+    --color-chart-green: #1fa87a;
+    --color-chart-pink: #d94f78;
+}
+
+body {
+    background-color: #f8f9fb;
+    color: #111827;
 }

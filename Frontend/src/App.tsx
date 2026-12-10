@@ -8,6 +8,7 @@ import UserSigninPage from './pages/SigninPage'
 import DashboardPage from './pages/DashboardPage'
 import Layout from './components/Layout'
 import ComingSoon from './pages/ComingSoon'
+import CategoryPage from './pages/CategoryPage'
 
 export default function App() {
     const [user, setUser] = useState<User>()
@@ -24,7 +25,7 @@ export default function App() {
                         <Route element={<Layout />}>
                             <Route path="/dashboard" element={<DashboardPage />} />
                             <Route path="/transactions" element={<ComingSoon title="Transactions" />} />
-                            <Route path="/category" element={<ComingSoon title="Category" />} />
+                           <Route path="/category" element={<CategoryPage />} />
                             <Route path="/product" element={<ComingSoon title="Product" />} />
                             <Route path="/supplier" element={<ComingSoon title="Supplier" />} />
                             <Route path="/purchase" element={<ComingSoon title="Purchase" />} />
