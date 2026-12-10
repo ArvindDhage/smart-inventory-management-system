@@ -8,15 +8,15 @@ export const mockSuppliers: Supplier[] = [
 ]
 
 export const mockProducts: Product[] = [
-    { id: 1, name: 'Mini Cooper Model', sku: 'SKU-1001', price: 1200, stock: 48, categoryId: 1, supplierId: 1 },
-    { id: 2, name: 'Bicycle 2000 Model', sku: 'SKU-1002', price: 8500, stock: 3, categoryId: 1, supplierId: 2 },
-    { id: 3, name: 'Adidas Size 44', sku: 'SKU-1003', price: 3200, stock: 22, categoryId: 3, supplierId: 1 },
-    { id: 4, name: 'Indian Duvet', sku: 'SKU-1004', price: 2100, stock: 2, categoryId: 5, supplierId: 3 },
-    { id: 5, name: 'Bluetooth Speaker', sku: 'SKU-1005', price: 1800, stock: 15, categoryId: 2, supplierId: 2 },
-    { id: 6, name: 'Gold Necklace', sku: 'SKU-1006', price: 45000, stock: 4, categoryId: 6, supplierId: 1 },
-    { id: 7, name: 'Paracetamol 500mg', sku: 'SKU-1007', price: 30, stock: 1, categoryId: 7, supplierId: 3 },
-    { id: 8, name: 'Novel Book Set', sku: 'SKU-1008', price: 950, stock: 30, categoryId: 4, supplierId: 2 },
-    { id: 9, name: 'Sony Headphones', sku: 'SKU-1009', price: 24990, stock: 18, categoryId: 2, supplierId: 2 },
+    { id: 1, name: 'Mini Cooper Model', sku: 'SKU-1001', price: 1200, stock: 48, categoryId: 1, supplierId: 1, image: '/images/products/mini-cooper.jpg' },
+    { id: 2, name: 'Bicycle 2000 Model', sku: 'SKU-1002', price: 8500, stock: 3, categoryId: 1, supplierId: 2, image: '/images/products/bicycle.jpg' },
+    { id: 3, name: 'Adidas Size 44', sku: 'SKU-1003', price: 3200, stock: 22, categoryId: 3, supplierId: 1, image: '/images/products/adidas-shoes.jpg' },
+    { id: 4, name: 'Indian Duvet', sku: 'SKU-1004', price: 2100, stock: 2, categoryId: 5, supplierId: 3, image: '/images/products/duvet.jpg' },
+    { id: 5, name: 'Bluetooth Speaker', sku: 'SKU-1005', price: 1800, stock: 15, categoryId: 2, supplierId: 2, image: '/images/products/bluetooth-speaker.jpg' },
+    { id: 6, name: 'Gold Necklace', sku: 'SKU-1006', price: 45000, stock: 4, categoryId: 6, supplierId: 1, image: '/images/products/gold-necklace.jpg' },
+    { id: 7, name: 'Paracetamol 500mg', sku: 'SKU-1007', price: 30, stock: 1, categoryId: 7, supplierId: 3, image: '/images/products/paracetamol.jpg' },
+    { id: 8, name: 'Novel Book Set', sku: 'SKU-1008', price: 950, stock: 30, categoryId: 4, supplierId: 2, image: '/images/products/novel-books.jpg' },
+    { id: 9, name: 'Sony Headphones', sku: 'SKU-1009', price: 24990, stock: 18, categoryId: 2, supplierId: 2, image: '/images/products/sony-headphones.jpg' },
 ]
 
 export const mockTransactions: Transaction[] = [

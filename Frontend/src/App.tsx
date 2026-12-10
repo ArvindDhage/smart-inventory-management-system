@@ -9,6 +9,9 @@ import DashboardPage from './pages/DashboardPage'
 import Layout from './components/Layout'
 import ComingSoon from './pages/ComingSoon'
 import CategoryPage from './pages/CategoryPage'
+import TransactionPage from './pages/TransactionPage'
+import ProductPage from './pages/ProductPage'
+import ProfilePage from './pages/ProfilePage'
 
 export default function App() {
     const [user, setUser] = useState<User>()
@@ -24,13 +27,13 @@ export default function App() {
                     <Route element={<ProtectedRoute />}>
                         <Route element={<Layout />}>
                             <Route path="/dashboard" element={<DashboardPage />} />
-                            <Route path="/transactions" element={<ComingSoon title="Transactions" />} />
+                            <Route path="/transactions" element={<TransactionPage />} />
                            <Route path="/category" element={<CategoryPage />} />
-                            <Route path="/product" element={<ComingSoon title="Product" />} />
+                           <Route path="/product" element={<ProductPage />} />
                             <Route path="/supplier" element={<ComingSoon title="Supplier" />} />
                             <Route path="/purchase" element={<ComingSoon title="Purchase" />} />
                             <Route path="/sell" element={<ComingSoon title="Sell" />} />
-                            <Route path="/profile" element={<ComingSoon title="Profile" />} />
+                           <Route path="/profile" element={<ProfilePage />} />
                         </Route>
                     </Route>
                     <Route path="*" element={<Navigate to="/dashboard" replace />} />

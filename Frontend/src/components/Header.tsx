@@ -1,5 +1,5 @@
 import { useLocation } from 'react-router'
-import { Search, Bell, ChevronDown } from 'lucide-react'
+import { Search, ChevronDown } from 'lucide-react'
 import { useUser } from '../context/UserContext'
 
 const titles: Record<string, string> = {
@@ -51,14 +51,7 @@ export default function Header() {
                     </kbd>
                 </div>
 
-                {/* Bell */}
-                <button className="relative rounded-full border border-gray-200 bg-white p-2.5 text-gray-600 transition hover:bg-brand-soft hover:text-brand">
-                    <Bell size={18} />
-                    <span className="absolute right-2 top-2 flex h-2 w-2">
-                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-400 opacity-75" />
-                        <span className="relative inline-flex h-2 w-2 rounded-full bg-red-500" />
-                    </span>
-                </button>
+                
 
                 {/* User pill */}
                 <div className="flex cursor-pointer items-center gap-3 rounded-full border border-gray-200 bg-white py-1 pl-1 pr-4 transition hover:shadow-md">
