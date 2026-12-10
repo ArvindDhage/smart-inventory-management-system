@@ -12,6 +12,8 @@ import CategoryPage from './pages/CategoryPage'
 import TransactionPage from './pages/TransactionPage'
 import ProductPage from './pages/ProductPage'
 import ProfilePage from './pages/ProfilePage'
+import PurchasePage from './pages/PurchasePage'
+import SellPage from './pages/SellPage'
 
 export default function App() {
     const [user, setUser] = useState<User>()
@@ -31,8 +33,8 @@ export default function App() {
                            <Route path="/category" element={<CategoryPage />} />
                            <Route path="/product" element={<ProductPage />} />
                             <Route path="/supplier" element={<ComingSoon title="Supplier" />} />
-                            <Route path="/purchase" element={<ComingSoon title="Purchase" />} />
-                            <Route path="/sell" element={<ComingSoon title="Sell" />} />
+                            <Route path="/purchase" element={<PurchasePage />} />
+                           <Route path="/sell" element={<SellPage />} />
                            <Route path="/profile" element={<ProfilePage />} />
                         </Route>
                     </Route>
