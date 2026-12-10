@@ -1,36 +1,41 @@
-
-import React, { createContext, useState, type Dispatch, type SetStateAction } from 'react'
+import { useState } from 'react'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router'
+import { ToastContainer } from 'react-toastify'
 import type { User } from './types/Users'
+import { UserContext } from './context/UserContext'
+import ProtectedRoute from './components/ProtectedRoute'
 import UserSigninPage from './pages/SigninPage'
-
-type UserContextType = {
-    user: User | undefined
-    setUser: Dispatch<SetStateAction<User | undefined>>
-}
-
-export const UserContext = createContext<UserContextType | undefined>(undefined)
+import DashboardPage from './pages/DashboardPage'
+import Layout from './components/Layout'
+import ComingSoon from './pages/ComingSoon'
 
 export default function App() {
-
     const [user, setUser] = useState<User>()
 
     return (
         <UserContext value={{ user, setUser }}>
-
-            {!user ? (
-                <UserSigninPage />
-            ) : String(user.role) === 'ADMIN' ? (
-                <div>
-                    <h1>Admin Dashboard</h1>
-                    <h2>Welcome {user.name}</h2>
-                </div>
-            ) : (
-                <div>
-                    <h1>Manager Dashboard</h1>
-                    <h2>Welcome {user.name}</h2>
-                </div>
-            )}
-
+            <BrowserRouter>
+                <Routes>
+                    <Route
+                        path="/login"
+                        element={user ? <Navigate to="/dashboard" replace /> : <UserSigninPage />}
+                    />
+                    <Route element={<ProtectedRoute />}>
+                        <Route element={<Layout />}>
+                            <Route path="/dashboard" element={<DashboardPage />} />
+                            <Route path="/transactions" element={<ComingSoon title="Transactions" />} />
+                            <Route path="/category" element={<ComingSoon title="Category" />} />
+                            <Route path="/product" element={<ComingSoon title="Product" />} />
+                            <Route path="/supplier" element={<ComingSoon title="Supplier" />} />
+                            <Route path="/purchase" element={<ComingSoon title="Purchase" />} />
+                            <Route path="/sell" element={<ComingSoon title="Sell" />} />
+                            <Route path="/profile" element={<ComingSoon title="Profile" />} />
+                        </Route>
+                    </Route>
+                    <Route path="*" element={<Navigate to="/dashboard" replace />} />
+                </Routes>
+            </BrowserRouter>
+            <ToastContainer />
         </UserContext>
     )
 }

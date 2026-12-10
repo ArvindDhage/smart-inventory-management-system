@@ -1,13 +1,12 @@
-import React, { useContext, useState } from 'react'
+import { useState } from 'react'
 //import { userSigin } from '../services/UserService';
 import { toast } from 'react-toastify';
 import { config } from '../utils/config';
-import { UserContext } from '../App';
+import { useUser } from '../context/UserContext';
 import { mockSignin } from '../mock/MockAuthService';
 
 export default function UserSigninPage() {
-    const context = useContext(UserContext)
-    const { setUser } = context!
+    const { setUser } = useUser()
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
     /*

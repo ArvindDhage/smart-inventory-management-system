@@ -13,18 +13,18 @@ export interface User {
     phoneNumber: string
     role: UserRole
     createdAt: string
-    transactions?: any //Transaction[]
+    transactions?: unknown[] //Transaction[]
     token?: string
 }
 
 export interface SigninUserResponse{
     status : 'success' | 'error'
     data : User
-    error? : any
+    error? : unknown
 }
 
 export interface APIUserResponse<T>{
     status : 'success' | 'error'
     data : T
-    error? : any
+    error? : unknown
 }
