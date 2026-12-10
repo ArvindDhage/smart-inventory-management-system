@@ -11,14 +11,15 @@ import { mockProducts } from '../mock/MockData'
 const LOW_STOCK_LIMIT = 5
 
 const menu: { label: string; path: string; icon: LucideIcon; roles: UserRole[] }[] = [
-    { label: 'Dashboard',    path: '/dashboard',    icon: LayoutDashboard, roles: ['Admin', 'Manager'] },
-    { label: 'Transactions', path: '/transactions', icon: ArrowLeftRight,  roles: ['Admin', 'Manager'] },
-    { label: 'Categories',   path: '/category',     icon: Tag,             roles: ['Admin'] },
-    { label: 'Products',     path: '/product',      icon: Package,         roles: ['Admin', 'Manager'] },
-    { label: 'Suppliers',    path: '/supplier',     icon: Truck,           roles: ['Admin'] },
-    { label: 'Purchase',     path: '/purchase',     icon: ShoppingCart,    roles: ['Admin', 'Manager'] },
-    { label: 'Sell',         path: '/sell',         icon: MonitorUp,       roles: ['Admin', 'Manager'] },
-    { label: 'Profile',      path: '/profile',      icon: UserIcon,        roles: ['Admin', 'Manager'] },
+    { label: 'Dashboard',    path: '/dashboard',            icon: LayoutDashboard, roles: ['Admin', 'Manager'] },
+    { label: 'Transactions', path: '/transactions',         icon: ArrowLeftRight,  roles: ['Admin', 'Manager'] },
+    { label: 'History',      path: '/transactions-history', icon: ArrowLeftRight,  roles: ['Admin', 'Manager'] },
+    { label: 'Categories',   path: '/category',             icon: Tag,             roles: ['Admin'] },
+    { label: 'Products',     path: '/product',              icon: Package,         roles: ['Admin', 'Manager'] },
+    { label: 'Suppliers',    path: '/supplier',             icon: Truck,           roles: ['Admin'] },
+    { label: 'Purchase',     path: '/purchase',             icon: ShoppingCart,    roles: ['Admin', 'Manager'] },
+    { label: 'Sell',         path: '/sell',                 icon: MonitorUp,       roles: ['Admin', 'Manager'] },
+    { label: 'Profile',      path: '/profile',              icon: UserIcon,        roles: ['Admin', 'Manager'] },
 ]
 
 export default function Sidebar() {
