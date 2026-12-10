@@ -7,15 +7,14 @@ import ProtectedRoute from './components/ProtectedRoute'
 import UserSigninPage from './pages/SigninPage'
 import DashboardPage from './pages/DashboardPage'
 import Layout from './components/Layout'
-import ComingSoon from './pages/ComingSoon'
 import CategoryPage from './pages/CategoryPage'
 import TransactionPage from './pages/TransactionPage'
 import ProductPage from './pages/ProductPage'
 import ProfilePage from './pages/ProfilePage'
 import TransactionHistoryPage from './pages/TransactionHistoryPage'
-import SuppliersPage from './pages/SuppliersPage'
 import PurchasePage from './pages/PurchasePage'
 import SellPage from './pages/SellPage'
+import SuppliersPage from './pages/SuppliersPage'
 
 export default function App() {
     const [user, setUser] = useState<User>()
@@ -35,12 +34,7 @@ export default function App() {
                             <Route path="/transactions-history" element={<TransactionHistoryPage />} />
                            <Route path="/category" element={<CategoryPage />} />
                            <Route path="/product" element={<ProductPage />} />
-                            <Route path="/supplier" element={<SuppliersPage/>} />
-                            <Route path="/purchase" element={<ComingSoon title="Purchase" />} />
-                            <Route path="/sell" element={<ComingSoon title="Sell" />} />
-                           <Route path="/category" element={<CategoryPage />} />
-                           <Route path="/product" element={<ProductPage />} />
-                            <Route path="/supplier" element={<ComingSoon title="Supplier" />} />
+                            <Route path="/supplier" element={<SuppliersPage />} />
                             <Route path="/purchase" element={<PurchasePage />} />
                            <Route path="/sell" element={<SellPage />} />
                            <Route path="/profile" element={<ProfilePage />} />

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { toast } from 'react-toastify'
 import { Check, Pencil } from 'lucide-react'
 import { useUser } from '../context/UserContext'
+import EditProfileModal from '../components/EditProfileModal'
 
 // "9876543210" -> "+91 98765 43210"
 function formatPhone(phone?: string) {
@@ -19,10 +20,28 @@ function Field({ label, value }: { label: string; value: string }) {
 }
 
 export default function ProfilePage() {
-    const { user } = useUser()
+    const { user, setUser } = useUser()
     const [lastLogin] = useState(() => new Date())
+    const [editing, setEditing] = useState(false)
 
     if (!user) return null
+
+    const handleSave = ({ name, phoneNumber }: { name: string; phoneNumber: string }) => {
+        const trimmed = name.trim()
+        if (trimmed.length < 2) {
+            toast.error('Name must be at least 2 characters')
+            return
+        }
+        if (phoneNumber.length !== 10) {
+            toast.error('Phone number must be 10 digits')
+            return
+        }
+
+        setUser({ ...user, name: trimmed, phoneNumber })
+        sessionStorage.setItem('username', trimmed)
+        toast.success('Profile updated')
+        setEditing(false)
+    }
 
     const isAdmin = user.role === 'Admin'
     const roleLabel = isAdmin ? 'Administrator' : 'Manager'
@@ -63,7 +82,7 @@ export default function ProfilePage() {
                     </div>
 
                     <button
-                        onClick={() => toast.info('Edit profile coming soon')}
+                        onClick={() => setEditing(true)}
                         className="flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold text-gray-800 transition hover:bg-gray-50"
                     >
                         <Pencil size={16} />
@@ -119,6 +138,17 @@ export default function ProfilePage() {
                     </div>
                 </div>
             </div>
+
+            {/* Edit profile modal */}
+            {editing && (
+                <EditProfileModal
+                    initialName={user.name}
+                    initialPhone={user.phoneNumber}
+                    email={user.email}
+                    onClose={() => setEditing(false)}
+                    onSave={handleSave}
+                />
+            )}
         </div>
     )
 }
