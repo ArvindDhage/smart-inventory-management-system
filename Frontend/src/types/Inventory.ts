@@ -19,6 +19,7 @@ export interface Product {
     stock: number
     categoryId: number
     supplierId: number
+    image?: string      // jaise '/images/products/bicycle.jpg'
 }
 
 export interface Transaction {
