@@ -12,6 +12,8 @@ import CategoryPage from './pages/CategoryPage'
 import TransactionPage from './pages/TransactionPage'
 import ProductPage from './pages/ProductPage'
 import ProfilePage from './pages/ProfilePage'
+import TransactionHistoryPage from './pages/TransactionHistoryPage'
+import SuppliersPage from './pages/SuppliersPage'
 
 export default function App() {
     const [user, setUser] = useState<User>()
@@ -28,9 +30,10 @@ export default function App() {
                         <Route element={<Layout />}>
                             <Route path="/dashboard" element={<DashboardPage />} />
                             <Route path="/transactions" element={<TransactionPage />} />
+                            <Route path="/transactions-history" element={<TransactionHistoryPage />} />
                            <Route path="/category" element={<CategoryPage />} />
                            <Route path="/product" element={<ProductPage />} />
-                            <Route path="/supplier" element={<ComingSoon title="Supplier" />} />
+                            <Route path="/supplier" element={<SuppliersPage/>} />
                             <Route path="/purchase" element={<ComingSoon title="Purchase" />} />
                             <Route path="/sell" element={<ComingSoon title="Sell" />} />
                            <Route path="/profile" element={<ProfilePage />} />
