@@ -8,9 +8,9 @@ export const mockCategories: Category[] = [
 ]
 
 export const mockSuppliers: Supplier[] = [
-    { id: 1, name: 'Delhi Supplier' },
-    { id: 2, name: 'Lagos Supplier' },
-    { id: 3, name: 'London Supplier' },
+    { id: 1, name: 'Delhi Supplier', active: true },
+    { id: 2, name: 'Lagos Supplier', active: true },
+    { id: 3, name: 'London Supplier', active: false },
 ]
 
 export const mockProducts: Product[] = [
@@ -22,10 +22,10 @@ export const mockProducts: Product[] = [
 ]
 
 export const mockTransactions: Transaction[] = [
-    { id: 1, type: 'SALE', status: 'COMPLETED', totalAmount: 5975, totalProducts: 3, userId: 2, createdAt: '2026-12-01T10:15:00Z' },
-    { id: 2, type: 'PURCHASE', status: 'COMPLETED', totalAmount: 24000, totalProducts: 20, userId: 1, createdAt: '2026-12-02T09:00:00Z' },
-    { id: 3, type: 'SALE', status: 'COMPLETED', totalAmount: 3200, totalProducts: 1, userId: 2, createdAt: '2026-12-03T14:30:00Z' },
-    { id: 4, type: 'RETURN_TO_SUPPLIER', status: 'PENDING', totalAmount: 2100, totalProducts: 1, userId: 2, createdAt: '2026-12-05T11:45:00Z' },
-    { id: 5, type: 'SALE', status: 'COMPLETED', totalAmount: 8500, totalProducts: 1, userId: 1, createdAt: '2026-12-06T16:20:00Z' },
-    { id: 6, type: 'PURCHASE', status: 'COMPLETED', totalAmount: 12500, totalProducts: 10, userId: 2, createdAt: '2026-12-07T10:00:00Z' },
+    { id: 1, invoice: 'INV-1001', productName: 'Adidas Size 44', type: 'SALE', status: 'COMPLETED', totalAmount: 5975, totalProducts: 3, userId: 2, createdAt: '2026-12-01T10:15:00Z' },
+    { id: 2, invoice: 'INV-1002', productName: 'Bluetooth Speaker', type: 'PURCHASE', status: 'COMPLETED', totalAmount: 24000, totalProducts: 20, userId: 1, createdAt: '2026-12-02T09:00:00Z' },
+    { id: 3, invoice: 'INV-1003', productName: 'Adidas Size 44', type: 'SALE', status: 'COMPLETED', totalAmount: 3200, totalProducts: 1, userId: 2, createdAt: '2026-12-03T14:30:00Z' },
+    { id: 4, invoice: 'INV-1004', productName: 'Indian Duvet', type: 'RETURN_TO_SUPPLIER', status: 'PENDING', totalAmount: 2100, totalProducts: 1, userId: 2, createdAt: '2026-12-05T11:45:00Z' },
+    { id: 5, invoice: 'INV-1005', productName: 'Bicycle 2000 Model', type: 'SALE', status: 'COMPLETED', totalAmount: 8500, totalProducts: 1, userId: 1, createdAt: '2026-12-06T16:20:00Z' },
+    { id: 6, invoice: 'INV-1006', productName: 'Bluetooth Speaker', type: 'PURCHASE', status: 'COMPLETED', totalAmount: 12500, totalProducts: 10, userId: 2, createdAt: '2026-12-07T10:00:00Z' },
 ]

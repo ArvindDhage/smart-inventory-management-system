@@ -15,34 +15,39 @@ import TransactionHistoryPage from './pages/TransactionHistoryPage'
 import PurchasePage from './pages/PurchasePage'
 import SellPage from './pages/SellPage'
 import SuppliersPage from './pages/SuppliersPage'
+import ProductProvider from './context/ProductProvider'
+import ProductDetailPage from './pages/ProductDetailPage'
 
 export default function App() {
     const [user, setUser] = useState<User>()
 
     return (
         <UserContext value={{ user, setUser }}>
-            <BrowserRouter>
-                <Routes>
-                    <Route
-                        path="/login"
-                        element={user ? <Navigate to="/dashboard" replace /> : <UserSigninPage />}
-                    />
-                    <Route element={<ProtectedRoute />}>
-                        <Route element={<Layout />}>
-                            <Route path="/dashboard" element={<DashboardPage />} />
-                            <Route path="/transactions" element={<TransactionPage />} />
-                            <Route path="/transactions-history" element={<TransactionHistoryPage />} />
-                           <Route path="/category" element={<CategoryPage />} />
-                           <Route path="/product" element={<ProductPage />} />
-                            <Route path="/supplier" element={<SuppliersPage />} />
-                            <Route path="/purchase" element={<PurchasePage />} />
-                           <Route path="/sell" element={<SellPage />} />
-                           <Route path="/profile" element={<ProfilePage />} />
+            <ProductProvider>
+                <BrowserRouter>
+                    <Routes>
+                        <Route
+                            path="/login"
+                            element={user ? <Navigate to="/dashboard" replace /> : <UserSigninPage />}
+                        />
+                        <Route element={<ProtectedRoute />}>
+                            <Route element={<Layout />}>
+                                <Route path="/dashboard" element={<DashboardPage />} />
+                                <Route path="/transactions" element={<TransactionPage />} />
+                                <Route path="/transactions-history" element={<TransactionHistoryPage />} />
+                                <Route path="/category" element={<CategoryPage />} />
+                                <Route path="/product" element={<ProductPage />} />
+                                <Route path="/product/:id" element={<ProductDetailPage />} />
+                                <Route path="/supplier" element={<SuppliersPage />} />
+                                <Route path="/purchase" element={<PurchasePage />} />
+                                <Route path="/sell" element={<SellPage />} />
+                                <Route path="/profile" element={<ProfilePage />} />
+                            </Route>
                         </Route>
-                    </Route>
-                    <Route path="*" element={<Navigate to="/dashboard" replace />} />
-                </Routes>
-            </BrowserRouter>
+                        <Route path="*" element={<Navigate to="/dashboard" replace />} />
+                    </Routes>
+                </BrowserRouter>
+            </ProductProvider>
             <ToastContainer />
         </UserContext>
     )

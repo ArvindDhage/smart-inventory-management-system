@@ -1,4 +1,4 @@
-import type { Category } from '../types/Inventory'
+import type { Category, Supplier, Product, Transaction } from '../types/Inventory'
 
 
 export const mockSuppliers: Supplier[] = [

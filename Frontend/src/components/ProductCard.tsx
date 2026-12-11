@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Box, ChevronRight } from 'lucide-react'
 import type { Product } from '../types/Inventory'
 import { formatINR } from '../utils/format'
+import { Link } from 'react-router'
 
 const LOW_STOCK_LIMIT = 5
 
@@ -59,9 +60,11 @@ export default function ProductCard({ product, categoryName }: ProductCardProps)
                     </div>
                 </div>
 
-                <button className="mt-4 flex w-full items-center justify-center gap-1 rounded-xl bg-gray-50 py-3 text-sm font-semibold text-brand transition hover:bg-brand-soft">
-                    View product <ChevronRight size={16} />
-                </button>
+                <Link
+                           to={`/product/${product.id}`}
+                             className="mt-4 flex w-full items-center justify-center gap-1 rounded-xl bg-gray-50 py-3 text-sm font-semibold text-brand transition hover:bg-brand-soft">
+                            View product <ChevronRight size={16} />
+                             </Link>
             </div>
         </div>
     )
